@@ -2,678 +2,151 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rushikesh Bhalerao — BCA Student Portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPgo8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjEwIiByeT0iMjEwIiBmaWxsPSIjMUMxRTIxIi8+Cjx0ZXh0IHg9IjQ3NSIgeT0iNzAwIiBmb250LWZhbWlseT0iQXJpYWwsIEhlbHZldGljYSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjcwMCIgZm9udC1zaXplPSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNGQUZBRjYiPlI8L3RleHQ+CjxyZWN0IHg9IjcwMCIgeT0iNDYwIiB3aWR0aD0iNTAiIGhlaWdodD0iMjI0IiByeD0iMTIiIHJ5PSIxMiIgZmlsbD0iIzJGNEI3QyIvPgo8L3N2Zz4=">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rushikesh Bhalerao | BCA Student Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #FAFAF6;
-    --ink: #1C1E21;
-    --secondary: #5B6169;
-    --muted: #90948F;
-    --accent: #2F4B7C;
-    --accent-soft: #EDF1F7;
-    --border: #E2E4DE;
-    --card: #FFFFFF;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap {
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  ::selection { background: var(--accent-soft); color: var(--accent); }
-
-  a { color: inherit; text-decoration: none; }
-
-  /* ---------- Nav ---------- */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(250, 250, 246, 0.88);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  nav .wrap {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 64px;
-  }
-  .nav-mark {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Fraunces', serif;
-    font-size: 18px;
-    font-weight: 600;
-  }
-  .nav-mark svg { display: block; }
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    font-size: 13px;
-    font-family: 'IBM Plex Mono', monospace;
-  }
-  .nav-links a {
-    color: var(--secondary);
-    position: relative;
-    padding-bottom: 3px;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    left: 0; bottom: 0;
-    width: 0%; height: 1px;
-    background: var(--accent);
-    transition: width 0.25s ease;
-  }
-  .nav-links a:hover { color: var(--ink); }
-  .nav-links a:hover::after { width: 100%; }
-
-  /* ---------- Section scaffolding ---------- */
-  section { padding: 96px 0; border-bottom: 1px solid var(--border); }
-  section:last-of-type { border-bottom: none; }
-
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 14px;
-    margin-bottom: 48px;
-  }
-  .section-index {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.02em;
-  }
-  .section-title {
-    font-family: 'Fraunces', serif;
-    font-size: 28px;
-    font-weight: 500;
-  }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  .reveal.in-view { opacity: 1; transform: translateY(0); }
-
-  /* ---------- Hero ---------- */
-  header.hero {
-    padding: 140px 0 100px;
-  }
-  .eyebrow {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--accent);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before {
-    content: '';
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-    display: inline-block;
-  }
-  h1.name {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    font-size: clamp(42px, 7vw, 72px);
-    line-height: 1.05;
-    letter-spacing: -0.01em;
-    margin-bottom: 20px;
-  }
-  .hero-tagline {
-    font-size: 18px;
-    color: var(--secondary);
-    max-width: 540px;
-    margin-bottom: 36px;
-  }
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .btn {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    padding: 12px 22px;
-    border: 1px solid var(--ink);
-    border-radius: 2px;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .btn.primary { background: var(--ink); color: var(--bg); }
-  .btn.primary:hover { background: var(--accent); border-color: var(--accent); }
-  .btn.ghost:hover { background: var(--ink); color: var(--bg); }
-
-  /* ---------- About ---------- */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 56px;
-  }
-  .about-text p { color: var(--secondary); margin-bottom: 16px; font-size: 15.5px; }
-  .about-text p:last-child { margin-bottom: 0; }
-  .fact-list { display: flex; flex-direction: column; gap: 18px; }
-  .fact {
-    border-left: 2px solid var(--border);
-    padding-left: 16px;
-  }
-  .fact-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 4px;
-  }
-  .fact-value { font-size: 15px; font-weight: 500; }
-
-  /* ---------- Skills ---------- */
-  .skill-groups { display: flex; flex-direction: column; gap: 28px; }
-  .skill-group-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tag {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    padding: 7px 14px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-radius: 2px;
-  }
-
-  /* ---------- Projects ---------- */
-  .project-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); }
-  .project-card {
-    background: var(--card);
-    padding: 32px;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 32px;
-  }
-  .project-thumb {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .project-thumb svg, .project-thumb img.thumb-icon { display: block; }
-  .thumb-icon {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    object-fit: cover;
-  }
-  .project-path {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .project-title {
-    font-family: 'Fraunces', serif;
-    font-size: 21px;
-    font-weight: 500;
-    margin: 6px 0 12px;
-  }
-  .project-desc { color: var(--secondary); font-size: 14.5px; margin-bottom: 16px; }
-  .project-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-  .stack-chip {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 11.5px;
-    color: var(--secondary);
-    border: 1px solid var(--border);
-    padding: 4px 10px;
-    border-radius: 2px;
-  }
-  .project-links { display: flex; gap: 18px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; }
-  .project-links a { color: var(--accent); border-bottom: 1px solid transparent; }
-  .project-links a:hover { border-color: var(--accent); }
-
-  /* ---------- Education ---------- */
-  .timeline { display: flex; flex-direction: column; }
-  .tl-item {
-    display: grid;
-    grid-template-columns: 120px 1fr;
-    gap: 24px;
-    padding: 24px 0;
-    border-top: 1px solid var(--border);
-  }
-  .tl-item:last-child { border-bottom: 1px solid var(--border); }
-  .tl-year {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13px;
-    color: var(--muted);
-    padding-top: 3px;
-  }
-  .tl-degree { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
-  .tl-inst { color: var(--secondary); font-size: 14px; }
-
-  /* ---------- Gallery (carousel) ---------- */
-  .gallery-carousel {
-    max-width: 720px;
-    margin: 0 auto;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .gallery-carousel .carousel-item img {
-    width: 100%;
-    height: 440px;
-    object-fit: cover;
-  }
-  .gallery-carousel .carousel-control-prev,
-  .gallery-carousel .carousel-control-next {
-    width: 48px;
-  }
-  .gallery-carousel .carousel-control-prev-icon,
-  .gallery-carousel .carousel-control-next-icon {
-    background-color: rgba(28, 30, 33, 0.55);
-    border-radius: 50%;
-    padding: 18px;
-    background-size: 50%;
-  }
-  .gallery-carousel .carousel-indicators [data-bs-target] {
-    background-color: var(--accent);
-  }
-
-  /* ---------- Contact ---------- */
-  .contact-inner { text-align: left; }
-  .contact-title {
-    font-family: 'Fraunces', serif;
-    font-size: 36px;
-    font-weight: 500;
-    max-width: 520px;
-    margin-bottom: 28px;
-  }
-  .contact-channels { display: flex; flex-wrap: wrap; gap: 14px; }
-  .channel {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 13.5px;
-    padding: 12px 18px;
-    border: 1px solid var(--border);
-    border-radius: 2px;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-  .channel:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-
-  footer {
-    padding: 32px 0;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    justify-content: space-between;
-  }
-
-  @media (max-width: 720px) {
-    .about-grid, .project-card, .tl-item { grid-template-columns: 1fr; }
-    nav .nav-links { display: none; }
-    section { padding: 64px 0; }
-    header.hero { padding: 96px 0 64px; }
-    .gallery-carousel .carousel-item img { height: 260px; }
-  }
+:root{--bg:#efe2d0;--card:#fbf4ea;--ink:#241308;--soft:#5e4636;--brown:#6f3f1f;
+--shine:linear-gradient(180deg,#b9804f 0%,#8a522b 45%,#5c3217 55%,#7a4522 100%);
+--shadow:0 10px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,235,210,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.wrap{max-width:940px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:9;background:var(--shine);color:#fff6ea;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;flex-wrap:wrap;gap:8px}
+nav b{font:600 22px Fraunces,serif}
+nav a{margin-left:18px;font-size:14px}
+nav a:hover{text-decoration:underline}
+header{padding:120px 0 100px}
+h1,h2,h3{font-family:Fraunces,serif;line-height:1.15}
+h1{font-size:clamp(44px,9vw,88px);background:linear-gradient(100deg,#3b1d0b 35%,#c98d55 50%,#3b1d0b 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 5px 3px rgba(0,0,0,.35));animation:glint 5s linear infinite;padding-bottom:8px}
+@keyframes glint{from{background-position:100% 0}to{background-position:-50% 0}}
+header p{max-width:560px;color:var(--soft);margin:20px 0 32px;font-size:18px}
+section{padding:72px 0}
+main section{border-top:2px solid #a5825f}
+h2{font-size:34px;margin-bottom:32px}
+.pill{display:inline-block;position:relative;overflow:hidden;border:0;border-radius:999px;background:var(--shine);color:#fff6ea;padding:11px 24px;font:600 14px Inter,sans-serif;box-shadow:var(--shadow);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.pill::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,240,220,.6),transparent);transform:skewX(-20deg);transition:left .5s}
+.pill:hover{transform:translateY(-4px);box-shadow:0 16px 28px rgba(0,0,0,.45)}
+.pill:hover::after{left:130%}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.skills h3{font-size:18px;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:var(--card);border-radius:18px;padding:24px;box-shadow:0 14px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:14px;transition:box-shadow .25s}
+.card:hover{box-shadow:0 22px 40px rgba(0,0,0,.42)}
+.card p{color:var(--soft);font-size:14.5px}
+.card small{color:var(--brown);font-weight:600}
+.card .row{margin-top:auto}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px}
+.card img.icon{width:56px;height:56px}
+form{display:grid;gap:14px;max-width:520px;margin-bottom:32px}
+input,textarea{font:inherit;padding:13px 18px;border:1px solid #a5825f;border-radius:20px;background:var(--card);color:var(--ink);box-shadow:inset 0 3px 7px rgba(0,0,0,.14)}
+.hp{position:absolute;left:-9999px}
+footer{padding:28px 0;background:var(--ink);color:#e8d5bf;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<nav><div class="wrap"><b>RB.</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div></div></nav>
 
-<nav>
-  <div class="wrap">
-    <div class="nav-mark">
-      <svg width="30" height="30" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rushikesh Bhalerao logo">
-        <rect width="1024" height="1024" rx="210" ry="210" style="fill:var(--ink)"/>
-        <text x="475" y="700" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="600" text-anchor="middle" style="fill:var(--bg)">R</text>
-        <rect x="700" y="460" width="50" height="224" rx="12" ry="12" style="fill:var(--accent)"/>
-      </svg>
-      RB.
-    </div>
-    <div class="nav-links">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#education">Education</a>
-      <a href="#Certificate">Certificate</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow reveal">Available for internships</div>
-    <h1 class="name reveal">Rushikesh Bhalerao</h1>
-    <p class="hero-tagline reveal">BCA student building clean, functional software — from database-driven applications to interactive web interfaces. Currently sharpening my craft in Java, DBMS, and web development.</p>
-    <div class="hero-actions reveal">
-      <a href="#projects" class="btn primary">View projects</a>
-      <a href="#contact" class="btn ghost">Get in touch</a>
-    </div>
-  </div>
+<header class="wrap">
+  <h1 class="intro">Rushikesh Bhalerao</h1>
+  <p class="intro">BCA student building clean, functional software, from database-driven applications to interactive web interfaces. Currently sharpening my craft in Java, DBMS and web development. Available for internships.</p>
+  <div class="row intro"><a class="pill" href="#projects">View projects</a><a class="pill" href="#contact">Get in touch</a></div>
 </header>
 
+<main class="wrap">
 <section id="about">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">■</span>
-      <h2 class="section-title">About</h2>
-    </div>
-    <div class="about-grid reveal">
-      <div class="about-text">
-        <p>I'm a Bachelor of Computer Applications student with a growing focus on backend logic, databases, and building software that solves real problems rather than just working on paper. I enjoy the process of taking a rough idea, breaking it into a data model, and shipping something usable.</p>
-        <p>Outside coursework, I like exploring how things are built under the hood — reading source code, rebuilding small clones of tools I use daily, and picking up whichever language a project actually calls for.</p>
-      </div>
-      <div class="fact-list">
-        <div class="fact">
-          <div class="fact-label">Degree</div>
-          <div class="fact-value">BCA, [K.J.Somaiya College]</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Year</div>
-          <div class="fact-value">2nd Year (Expected 2027)</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Focus</div>
-          <div class="fact-value">Web Dev & Databases</div>
-        </div>
-        <div class="fact">
-          <div class="fact-label">Based in</div>
-          <div class="fact-value">Maharashtra, India</div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <h2>About</h2>
+  <p>I'm a Bachelor of Computer Applications student with a growing focus on backend logic, databases, and building software that solves real problems rather than just working on paper. I enjoy taking a rough idea, breaking it into a data model, and shipping something usable.</p><br>
+  <p>Outside coursework, I like exploring how things are built under the hood: reading source code, rebuilding small clones of tools I use daily, and picking up whichever language a project calls for.</p><br>
+  <p><b>Degree:</b> BCA, K.J. Somaiya College<br><b>Year:</b> 2nd year (expected 2027)<br><b>Focus:</b> Web development and databases<br><b>Based in:</b> Maharashtra, India</p>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">■</span>
-      <h2 class="section-title">Skills</h2>
-    </div>
-    <div class="skill-groups reveal">
-      <div>
-        <div class="skill-group-label">~/skills/languages</div>
-        <div class="skill-tags">
-          <span class="tag">Java</span>
-          <span class="tag">Python</span>
-          <span class="tag">C</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">SQL</span>
-        </div>
-      </div>
-      <div>
-        <div class="skill-group-label">~/skills/web</div>
-        <div class="skill-tags">
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
-          <span class="tag">React</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Bootstrap</span>
-        </div>
-      </div>
-      <div>
-        <div class="skill-group-label">~/skills/tools</div>
-        <div class="skill-tags">
-          <span class="tag">Git & GitHub</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">VS Code</span>
-          <span class="tag">Figma</span>
-          <span class="tag">Postman</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="skills" class="skills">
+  <h2>Skills</h2>
+  <h3>Languages</h3><div class="row"><span class="pill">Java</span><span class="pill">Python</span><span class="pill">C</span><span class="pill">JavaScript</span><span class="pill">SQL</span></div>
+  <h3>Web</h3><div class="row"><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">Bootstrap</span></div>
+  <h3>Tools</h3><div class="row"><span class="pill">Git &amp; GitHub</span><span class="pill">MySQL</span><span class="pill">VS Code</span><span class="pill">Figma</span><span class="pill">Postman</span></div>
 </section>
 
 <section id="projects">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">■</span>
-      <h2 class="section-title">Projects</h2>
-    </div>
-    <div class="project-list reveal">
-      
-      <div class="project-card">
-        <div class="project-thumb">
-          <img class="thumb-icon" src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784956145/rushikesh-logo-icon_fdts9k.svg" alt="Personal Portfolio Website project icon">
-          <div class="project-path"></div>
-        </div>
-        <div>
-          <div class="project-title">Personal Portfolio Website</div>
-          <p class="project-desc">This site — a responsive, single-page portfolio built from scratch to practice semantic HTML, layout systems, and small interaction details.</p>
-          <div class="project-stack">
-            <span class="stack-chip">HTML</span>
-            <span class="stack-chip">CSS</span>
-            <span class="stack-chip">JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/devidasbhalerao3011-spec">Source ↗</a>
-            <a href="https://devidasbhalerao3011-spec.github.io/Rushikesh-Portfolio/">Live demo ↗</a>
-          </div>
-        </div>
-      </div>
- <div class="project-list reveal">
-      
-      <div class="project-card">
-        <div class="project-thumb">
-          <img class="thumb-icon" src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784956145/rushikesh-logo-icon_fdts9k.svg" class="d-block w-50"  alt="Personal Portfolio Website project icon">
-          <div class="project-path"></div>
-        </div>
-        <div>
-          <div class="project-title">AI_Investigation_Room</div>
-          <p class="project-desc">Investigation Room is a secure, AI-assisted case management platform designed to investigate complex cases spanning corporate financial fraud, cyber network incidents, and property discrepancies (such as the Northstar Vendor anomaly).</p>
-          <div class="project-stack">
-            <span class="stack-chip">HTML</span>
-            <span class="stack-chip">CSS</span>
-            <span class="stack-chip">JavaScript</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/devidasbhalerao3011-spec">Source ↗</a>
-            <a href="https://devidasbhalerao3011-spec.github.io/AI_Invenstigation_Room/">Live demo ↗</a>
-          </div>
-        </div>
-      </div>
-<div class="project-list reveal">
-    <div class="project-card">
-        <div class="project-thumb">
-          <img class="thumb-icon" src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784956145/rushikesh-logo-icon_fdts9k.svg" class="d-block w-50"  alt="Personal Portfolio Website project icon">
-          <div class="project-path"></div>
-        </div>
-        <div>
-          <div class="project-title">StudyFlow-AI</div>
-          <p class="project-desc">StudyFlow AI is an AI-powered study assistant built with Python and Streamlit that helps students generate notes, summaries, flashcards, quizzes, and revision materials.</p>
-          <div class="project-stack">
-            <span class="stack-chip">HTML</span>
-            <span class="stack-chip">CSS</span>
-            <span class="stack-chip">Python</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/devidasbhalerao3011-spec">Source ↗</a>
-            <a href="https://studyflow-ai-fx2ecwrkmimecusb6ehaud.streamlit.app/">Live demo ↗</a>
-          </div>
-        </div>
-      </div>
-     
-      </div>
-    </div>
+  <h2>Projects</h2>
+  <div class="grid">
+    <article class="card"><img class="icon" src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784956145/rushikesh-logo-icon_fdts9k.svg" alt=""><h3>Personal Portfolio Website</h3><p>This site: a responsive, single-page portfolio built to practice semantic HTML, layout and animation.</p><small>HTML, CSS, JavaScript, Flask</small><div class="row"><a class="pill" href="https://github.com/devidasbhalerao3011-spec">Source</a><a class="pill" href="https://devidasbhalerao3011-spec.github.io/Rushikesh-Portfolio/">Live demo</a></div></article>
+    <article class="card"><img class="icon" src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784956145/rushikesh-logo-icon_fdts9k.svg" alt=""><h3>AI Investigation Room</h3><p>An AI-assisted case management platform for investigating corporate financial fraud, cyber incidents and property discrepancies, such as the Northstar Vendor anomaly.</p><small>HTML, CSS, JavaScript</small><div class="row"><a class="pill" href="https://github.com/devidasbhalerao3011-spec">Source</a><a class="pill" href="https://devidasbhalerao3011-spec.github.io/AI_Invenstigation_Room/">Live demo</a></div></article>
+    <article class="card"><img class="icon" src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784956145/rushikesh-logo-icon_fdts9k.svg" alt=""><h3>StudyFlow AI</h3><p>A study assistant that helps students generate notes, summaries, flashcards, quizzes and revision material.</p><small>Python, Streamlit, HTML, CSS</small><div class="row"><a class="pill" href="https://github.com/devidasbhalerao3011-spec">Source</a><a class="pill" href="https://studyflow-ai-fx2ecwrkmimecusb6ehaud.streamlit.app/">Live demo</a></div></article>
   </div>
 </section>
 
 <section id="education">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">■</span>
-      <h2 class="section-title">Education</h2>
-    </div>
-    <div class="timeline reveal">
-      <div class="tl-item">
-        <div class="tl-year">2023 — 2026</div>
-        <div>
-          <div class="tl-degree">Bachelor of Computer Applications (BCA)</div>
-          <div class="tl-inst">[K.J.Somaiya College], [Savitribai Phule Pune University]</div>
-        </div>
-      </div>
-      <div class="tl-item">
-        <div class="tl-year">2021 — 2023</div>
-        <div>
-          <div class="tl-degree">Higher Secondary (Science / Commerce)</div>
-          <div class="tl-inst">[Shri.Ganpatrao. Rambaji Autade Patil Vidyalay Pohegaon]</div>
-        </div>
-      </div>
-    </div>
-<section id="Certificate">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="section-index">■</span>
-      <h2 class="section-title">Certificate</h2>
-    </div>
-<div class="card-group">
-
-  <!-- Card 1 -->
-  <div class="card">
-    <img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_b7azmr.jpg" class="card-img-top" alt="Certificate 1">
-    <div class="card-body">
-      <h5 class="card-title">C Language Certificate</h5>
-      <p class="card-text">
-        This is a C Language Certificate
-      </p>
-
-      <a href="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_b7azmr.jpg" target="_blank" class="btn btn-primary">
-        View Certificate
-      </a>
-
-      <p class="card-text mt-3">
-        <small class="text-body-secondary"></small>
-      </p>
-    </div>
+  <h2>Education</h2>
+  <div class="grid">
+    <div class="card"><small>2023 to 2026</small><h3>Bachelor of Computer Applications</h3><p>K.J. Somaiya College, Savitribai Phule Pune University</p></div>
+    <div class="card"><small>2021 to 2023</small><h3>Higher Secondary</h3><p>Shri Ganpatrao Rambaji Autade Patil Vidyalay, Pohegaon</p></div>
   </div>
+</section>
 
-  <!-- Card 2 -->
-  <div class="card">
-    <img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_1_ukkble.jpg" class="card-img-top" alt="Certificate 2">
-    <div class="card-body">
-      <h5 class="card-title">Python Certificate</h5>
-      <p class="card-text">
-        This is a Pyhton Language Certificate
-      </p>
-
-      <a href="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_1_ukkble.jpg" target="_blank" class="btn btn-primary">
-        View Certificate
-      </a>
-
-      <p class="card-text mt-3">
-        <small class="text-body-secondary"></small>
-      </p>
-    </div>
-  </div>
-  <!-- Card 3 -->
-  <div class="card">
-    <img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1785508837/certificate_kydlot.jpg" class="card-img-top" alt="Certificate 2">
-    <div class="card-body">
-      <h5 class="card-title">MKCL AI Certificate</h5>
-      <p class="card-text">
-        This is a MKCL AI Certificate
-      </p>
-
-      <a href="https://res.cloudinary.com/dtswphi4m/image/upload/v1785508837/certificate_kydlot.jpg" target="_blank" class="btn btn-primary">
-        View Certificate
-      </a>
-
-      <p class="card-text mt-3">
-        <small class="text-body-secondary"></small>
-      </p>
-    </div>
-  </div>
-
-</div><!--    <div class="gallery-carousel reveal" style="margin-top:56px;">
-      <div id="educationCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
-        <div class="carousel-indicators">
-          <button type="button" data-bs-target="#educationCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-          <button type="button" data-bs-target="#educationCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
-        </div>
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_b7azmr.jpg" class="d-block w-" alt="Education photo 1">
-          </div>
-          <div class="carousel-item">
-            <img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_1_ukkble.jpg" class="d-block w-80" alt="Education photo 2">
-          </div>
-        </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#educationCarousel" data-bs-slide="prev">
-          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Previous</span>
-        </button>
-        <button class="carousel-control-next" type="button" data-bs-target="#educationCarousel" data-bs-slide="next">
-          <span class="carousel-control-next-icon" aria-hidden="true"></span>
-          <span class="visually-hidden">Next</span>
-        </button>
-      </div>
-    </div>-->
+<section id="certificates">
+  <h2>Certificates</h2>
+  <div class="grid">
+    <div class="card"><img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_b7azmr.jpg" alt="C language certificate"><h3>C Language</h3><div class="row"><a class="pill" target="_blank" href="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_b7azmr.jpg">View certificate</a></div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_1_ukkble.jpg" alt="Python certificate"><h3>Python</h3><div class="row"><a class="pill" target="_blank" href="https://res.cloudinary.com/dtswphi4m/image/upload/v1784953597/WhatsApp_Image_2026-07-25_at_9.52.51_AM_1_ukkble.jpg">View certificate</a></div></div>
+    <div class="card"><img src="https://res.cloudinary.com/dtswphi4m/image/upload/v1785508837/certificate_kydlot.jpg" alt="MKCL AI certificate"><h3>MKCL AI</h3><div class="row"><a class="pill" target="_blank" href="https://res.cloudinary.com/dtswphi4m/image/upload/v1785508837/certificate_kydlot.jpg">View certificate</a></div></div>
   </div>
 </section>
 
 <section id="contact">
-  <div class="wrap contact-inner">
-    <div class="section-head reveal">
-      <span class="section-index">■</span>
-      <h2 class="section-title">Contact</h2>
-    </div>
-    <p class="contact-title reveal">Open to internships, junior dev roles, and interesting collaborations.</p>
-    <div class="contact-channels reveal">
-      <a href="mailto:rushikeshbhalerao3011@gmail.com" class="channel">rushikeshbhalerao3011@gmail.com</a>
-      <a href="https://www.linkedin.com/in/rushikesh-bhalerao-257896382?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="channel">LinkedIn</a>
-      <a href="https://github.com/devidasbhalerao3011-spec" class="channel">GitHub</a>
-      <a href="https://res.cloudinary.com/dtswphi4m/image/upload/f_auto/q_auto/Rushikesh_Bhalerao_CV_wx4qcq.pdf" class="channel">Resume</a>
-    </div>
-  </div>
+<h2><b>Contact</h2>
+  <h2><b>Open to internships, <br><b>junior dev roles, and interesting <br><b>collaborations.</h2>
+<h1><br>
+</h1>
+  <div class="row"><a class="pill" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rushikeshbhalerao3011@gmail.com">Email</a><a class="pill" href="https://www.linkedin.com/in/rushikesh-bhalerao-257896382">LinkedIn</a><a class="pill" href="https://github.com/devidasbhalerao3011-spec">GitHub</a><a class="pill" href="https://res.cloudinary.com/dtswphi4m/image/upload/f_auto/q_auto/Rushikesh_Bhalerao_CV_wx4qcq.pdf">Resume</a></div>
+  
 </section>
+</main>
+<footer>Rushikesh Bhalerao © 2026</footer>
 
-<footer>
-  <div class="wrap" style="display:flex; justify-content:space-between; width:100%;">
-    <span>Rushikesh Bhalerao © 2026</span>
-    <span></span>
-  </div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => observer.observe(el));
-</script>
+if (window.gsap && window.ScrollTrigger && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.from('.intro', {y:50, opacity:0, duration:.9, stagger:.2, ease:'power3.out'});
+  gsap.utils.toArray('section h2, .card').forEach(el =>
+    gsap.from(el, {y:40, opacity:0, duration:.7, clearProps:'all', scrollTrigger:{trigger:el, start:'top 88%'}}));
+  gsap.utils.toArray('.skills .row').forEach(row =>
+    gsap.from(row.children, {scale:.4, opacity:0, stagger:.08, ease:'back.out(2)', clearProps:'all', scrollTrigger:{trigger:row, start:'top 90%'}}));
+}
 
+const form = document.getElementById('form'), note = document.getElementById('status');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  note.textContent = 'Sending…';
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/rushikeshbhalerao3011@gmail.com', {method:'POST', headers:{Accept:'application/json'}, body:new FormData(form)});
+    const data = await res.json();
+    if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
+    note.textContent = 'Message sent. Thank you!';
+    form.reset();
+  } catch (err) {
+    console.error(err);
+    note.textContent = 'Message not sent. Please use the Email button below.';
+  }
+});
+
+const copy = document.getElementById('copy');
+copy.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('rushikeshbhalerao3011@gmail.com');
+    copy.textContent = 'Copied';
+  } catch {
+    copy.textContent = 'Copy the address below';
+  }
+});
+</script>
 </body>
 </html>
